@@ -1,0 +1,6 @@
+# Go
+backend/server
+
+# Next.js
+frontend/.next/
+frontend/node_modules/
