@@ -19,6 +19,7 @@ func main() {
 
 	rdb, err := redisclient.NewClient(redisclient.Config{
 		Addr:        redisAddr,
+		Password:    getEnv("REDIS_PASSWORD", ""),
 		DialTimeout: 5 * time.Second,
 	})
 	if err != nil {

@@ -10,13 +10,15 @@ import (
 
 type Config struct {
 	Addr        string
+	Password    string
 	DialTimeout time.Duration
 }
 
 // NewClient creates a Redis client, verifies the connection with a ping, and returns it
 func NewClient(cfg Config) (*redis.Client, error) {
 	opts := &redis.Options{
-		Addr: cfg.Addr,
+		Addr:     cfg.Addr,
+		Password: cfg.Password,
 	}
 	if cfg.DialTimeout > 0 {
 		opts.DialTimeout = cfg.DialTimeout
